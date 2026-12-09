@@ -18,6 +18,9 @@ const userRoutes = require('./routes/userRoutes')
 
 const app = express()
 
+// Trust Render's reverse proxy
+app.set('trust proxy', 1)
+
 app.use(helmet())
 
 const apiLimiter = rateLimit({
@@ -120,6 +123,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .catch((error) => {
     console.error('MongoDB connection failed:', error.message)
   })
+
 
 
 
