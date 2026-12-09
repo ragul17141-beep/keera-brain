@@ -1,4 +1,4 @@
-﻿const mongoose = require('mongoose')
+const mongoose = require('mongoose')
 
 const Project = require('../models/Project')
 const User = require('../models/User')
@@ -95,7 +95,7 @@ const getProjectById = async (req, res) => {
     const hasAccess =
       req.user.role === 'admin' ||
       (req.user.role === 'manager' &&
-        project.owner._id.toString() === req.user.id) ||
+        String(project.owner._id) === String(req.user.id)) ||
       (req.user.role === 'employee' &&
         (project.assignedUsers || []).some(
           id => id.toString() === req.user.id
@@ -134,7 +134,7 @@ const updateProject = async (req, res) => {
     // Only Admin or project owner can update
     if (
       req.user.role !== 'admin' &&
-      project.owner.toString() !== req.user.id
+      String(project.owner) !== String(req.user.id)
     ) {
       return res.status(403).json({
         success: false,
@@ -299,6 +299,7 @@ module.exports = {
   deleteProject,
   assignEmployees
 }
+
 
 
 
