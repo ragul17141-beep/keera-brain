@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
 import {
   checkBackend,
   loginUser,
@@ -1595,7 +1596,7 @@ function App() {
                               {project.name}
                             </p>
                             <p className="text-xs text-[#9a9283] mt-1">
-                              {project.code || 'No project code'} Â· {project.category || 'General'}
+                              {project.code || 'No project code'} Ã‚Â· {project.category || 'General'}
                             </p>
                           </div>
 
@@ -1653,7 +1654,7 @@ function App() {
                           </p>
 
                           <p className="text-xs text-[#9a9283] mt-1 truncate">
-                            {document.project?.name || 'Project'} Â· Uploaded by{' '}
+                            {document.project?.name || 'Project'} Ã‚Â· Uploaded by{' '}
                             {document.uploadedBy?.name || 'Unknown user'}
                           </p>
                         </div>
@@ -1896,9 +1897,11 @@ function App() {
                               : 'KeeraBrain'}
                           </p>
 
-                          <p className="whitespace-pre-wrap leading-7">
-                            {message.content}
-                          </p>
+                          <div className="leading-7 whitespace-pre-wrap prose prose-invert max-w-none">
+                            <ReactMarkdown>
+                              {(message.content || '').replace(/\\+/g, '')}
+                            </ReactMarkdown>
+                          </div>
 
                           {message.role === 'assistant' &&
                             message.sources?.length > 0 && (
@@ -2165,6 +2168,12 @@ function App() {
 }
 
 export default App
+
+
+
+
+
+
 
 
 
