@@ -1,0 +1,47 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+
+# Uploaded documents
+backend/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local backups
+keera-backup-*/
+
+# Temporary files
+*.tmp
+.DS_Store
+
+# Backup and old versions
+**/*backup*
+**/*before*
+**/*.security-backup
+**/*.assign-backup
+**/*.delete-backup
+**/*.validation-backup
+
+# Password reset and verification scripts
+backend/reset*.js
+backend/verify*.js
+
+# Temporary diagnostics and tests
+backend/check*.js
+backend/test*.js
+backend/diagnose*.js
+backend/inspect*.js
+backend/markIncompleteDocsFailed.js
+backend/search-test.json
+
