@@ -1,4 +1,4 @@
-﻿
+
 const express = require('express')
 const cors = require('cors')
 const mongoose = require('mongoose')
@@ -37,6 +37,7 @@ const authLimiter = rateLimit({
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:4173',
+  'https://keera-brain.vercel.app',
   process.env.FRONTEND_URL
 ].filter(Boolean)
 
@@ -119,6 +120,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .catch((error) => {
     console.error('MongoDB connection failed:', error.message)
   })
+
 
 
 
