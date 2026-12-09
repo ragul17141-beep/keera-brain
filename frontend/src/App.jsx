@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import {
   checkBackend,
@@ -567,7 +567,7 @@ function AnalyticsPage({
                       </span>
                       <span className="text-[#efe8da] font-semibold">
                         {item.count}
-                        <span className="ml-2 text-xs font-normal text-[#9a9283]">{rolePercent}%</span>
+                        <span className="ml-2 text-xs font-normal text-[#9a9283]">({rolePercent}%)</span>
                       </span>
                     </div>
                     <div className="w-full bg-[#efe8da]/10 rounded-full h-2">
@@ -1596,7 +1596,7 @@ function App() {
                               {project.name}
                             </p>
                             <p className="text-xs text-[#9a9283] mt-1">
-                              {project.code || 'No project code'} Ã‚Â· {project.category || 'General'}
+                              {project.code || 'No project code'} Â· {project.category || 'General'}
                             </p>
                           </div>
 
@@ -1654,7 +1654,7 @@ function App() {
                           </p>
 
                           <p className="text-xs text-[#9a9283] mt-1 truncate">
-                            {document.project?.name || 'Project'} Ã‚Â· Uploaded by{' '}
+                            {document.project?.name || 'Project'} Â· Uploaded by{' '}
                             {document.uploadedBy?.name || 'Unknown user'}
                           </p>
                         </div>
